@@ -1,0 +1,89 @@
+<main class="page">
+  <h1>Feed</h1>
+
+  <mat-card class="composer">
+    <mat-card-content>
+      <mat-form-field appearance="outline" subscriptSizing="dynamic">
+        <mat-label>Share your thoughts</mat-label>
+        <textarea matInput rows="3" name="newContent" [(ngModel)]="newContent"></textarea>
+      </mat-form-field>
+    </mat-card-content>
+    <mat-card-actions align="end">
+      <button mat-flat-button color="primary" type="button" [disabled]="!newContent.trim()" (click)="addPost()">Post</button>
+    </mat-card-actions>
+  </mat-card>
+
+  <p class="muted" *ngIf="loading">Loading the feed…</p>
+  <p class="muted" *ngIf="!loading && !cards.length">No posts yet. Write the first one above.</p>
+
+  <mat-card class="post" *ngFor="let card of cards; trackBy: trackCard">
+    <mat-card-content>
+      <header class="post-header">
+        <span class="avatar">{{ card.userName.charAt(0) }}</span>
+        <div class="post-author">
+          <span class="post-name">{{ card.userName }}</span>
+          <span class="muted post-date" *ngIf="card.createdAt">{{ card.createdAt | date:'medium' }}</span>
+        </div>
+        <ng-container *ngIf="isMine(card.userId)">
+          <button mat-icon-button type="button" aria-label="Edit post" (click)="startEditPost(card)"><mat-icon>edit</mat-icon></button>
+          <button mat-icon-button type="button" aria-label="Delete post" (click)="deletePost(card)"><mat-icon>delete</mat-icon></button>
+        </ng-container>
+      </header>
+
+      <p class="post-body" *ngIf="editingPostId !== card.postId">{{ card.postContent }}</p>
+
+      <div class="edit" *ngIf="editingPostId === card.postId">
+        <mat-form-field appearance="outline" subscriptSizing="dynamic">
+          <mat-label>Edit post</mat-label>
+          <textarea matInput rows="3" name="editPost" [(ngModel)]="editContent"></textarea>
+        </mat-form-field>
+        <div class="edit-actions">
+          <button mat-button type="button" (click)="cancelEdit()">Cancel</button>
+          <button mat-flat-button color="primary" type="button" [disabled]="!editContent.trim()" (click)="savePost()">Save</button>
+        </div>
+      </div>
+
+      <div class="post-actions">
+        <button mat-button type="button" [color]="card.liked ? 'warn' : undefined" [attr.aria-pressed]="card.liked" (click)="toggleLike(card)">
+          <mat-icon>{{ card.liked ? 'favorite' : 'favorite_border' }}</mat-icon>
+          {{ card.likes.length }} {{ card.likes.length === 1 ? 'like' : 'likes' }}
+        </button>
+        <button mat-button type="button" [attr.aria-expanded]="card.commentList !== null" (click)="toggleComments(card)">
+          <mat-icon>chat_bubble_outline</mat-icon>
+          {{ card.comments.length }} {{ card.comments.length === 1 ? 'comment' : 'comments' }}
+        </button>
+      </div>
+      <p class="muted liked-by" *ngIf="card.likes.length">Liked by {{ likedBy(card) }}</p>
+
+      <section class="comments" *ngIf="card.commentList !== null">
+        <div class="comment" *ngFor="let comment of card.commentList">
+          <ng-container *ngIf="editingCommentId !== comment.commentId">
+            <p class="comment-text"><strong>{{ userName(comment.userId) }}</strong> {{ comment.content }}</p>
+            <ng-container *ngIf="isMine(comment.userId)">
+              <button mat-icon-button type="button" aria-label="Edit comment" (click)="startEditComment(comment)"><mat-icon>edit</mat-icon></button>
+              <button mat-icon-button type="button" aria-label="Delete comment" (click)="deleteComment(comment)"><mat-icon>delete</mat-icon></button>
+            </ng-container>
+          </ng-container>
+          <div class="edit" *ngIf="editingCommentId === comment.commentId">
+            <mat-form-field appearance="outline" subscriptSizing="dynamic">
+              <mat-label>Edit comment</mat-label>
+              <input matInput name="editComment" [(ngModel)]="editContent" (keydown.enter)="saveComment()">
+            </mat-form-field>
+            <div class="edit-actions">
+              <button mat-button type="button" (click)="cancelEdit()">Cancel</button>
+              <button mat-flat-button color="primary" type="button" [disabled]="!editContent.trim()" (click)="saveComment()">Save</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="comment-new">
+          <mat-form-field appearance="outline" subscriptSizing="dynamic">
+            <mat-label>Write a comment</mat-label>
+            <input matInput [name]="'comment-' + card.postId" [(ngModel)]="card.commentDraft" (keydown.enter)="addComment(card)">
+          </mat-form-field>
+          <button mat-flat-button color="primary" type="button" [disabled]="!card.commentDraft.trim()" (click)="addComment(card)">Send</button>
+        </div>
+      </section>
+    </mat-card-content>
+  </mat-card>
+</main>

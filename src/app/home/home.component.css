@@ -1,0 +1,37 @@
+.home-actions {
+  margin: 1rem 0 1.5rem;
+}
+
+.home-card {
+  margin-bottom: 1rem;
+}
+
+.rows {
+  margin: 0.5rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.rows li {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+}
+
+.rank {
+  width: 1.5rem;
+  color: rgba(0, 0, 0, 0.6);
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.score {
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}

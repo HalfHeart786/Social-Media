@@ -1,0 +1,11 @@
+<mat-toolbar color="primary">
+  <a class="brand" routerLink="/">Social Media Platform</a>
+  <div class="spacer"></div>
+  <a mat-button routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">Home</a>
+  <ng-container *ngIf="session$ | async as session; else loginLink">
+    <a mat-button routerLink="/Post" routerLinkActive="active">Feed</a>
+    <a mat-button routerLink="/profile" routerLinkActive="active">{{ session.user.userName }}</a>
+    <a mat-button href="" (click)="logout(); $event.preventDefault()">Log out</a>
+  </ng-container>
+  <ng-template #loginLink><a mat-button routerLink="/login" routerLinkActive="active">Log in</a></ng-template>
+</mat-toolbar>

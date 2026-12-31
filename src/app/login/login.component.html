@@ -1,0 +1,35 @@
+<main class="login">
+  <form class="login-card" #form="ngForm" (ngSubmit)="submit()">
+    <h1>{{ mode === Mode.Login ? 'Log in' : 'Create account' }}</h1>
+
+    <mat-form-field *ngIf="mode === Mode.Register" appearance="outline">
+      <mat-label>User name</mat-label>
+      <input matInput name="userName" [(ngModel)]="userName" required autocomplete="username">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Email</mat-label>
+      <input matInput type="email" name="email" [(ngModel)]="email" required email autocomplete="email">
+    </mat-form-field>
+
+    <mat-form-field appearance="outline">
+      <mat-label>Password</mat-label>
+      <input matInput type="password" name="password" [(ngModel)]="password" required
+             [autocomplete]="mode === Mode.Login ? 'current-password' : 'new-password'">
+      <mat-hint *ngIf="mode === Mode.Register">Upper case, lower case, a digit and a symbol</mat-hint>
+    </mat-form-field>
+
+    <p class="login-error" role="alert" *ngIf="error">{{ error }}</p>
+
+    <button mat-flat-button color="primary" type="submit" [disabled]="busy || form.invalid">
+      {{ mode === Mode.Login ? 'Log in' : 'Create account' }}
+    </button>
+
+    <p class="login-switch" *ngIf="mode === Mode.Login">
+      New here? <a href="" (click)="switchMode(Mode.Register); $event.preventDefault()">Create an account</a>
+    </p>
+    <p class="login-switch" *ngIf="mode === Mode.Register">
+      Already registered? <a href="" (click)="switchMode(Mode.Login); $event.preventDefault()">Log in</a>
+    </p>
+  </form>
+</main>

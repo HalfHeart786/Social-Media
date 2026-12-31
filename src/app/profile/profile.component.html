@@ -1,0 +1,55 @@
+<main class="page">
+  <h1>Profile</h1>
+
+  <mat-card class="profile-card">
+    <mat-card-content>
+      <div class="profile-head">
+        <span class="avatar">{{ userName.charAt(0) }}</span>
+        <div>
+          <div class="profile-name">{{ user?.userName }}</div>
+          <div class="muted">{{ posts.length }} {{ posts.length === 1 ? 'post' : 'posts' }}<span *ngIf="score !== null">, engagement score {{ score }}</span></div>
+        </div>
+      </div>
+
+      <form #form="ngForm" (ngSubmit)="save()">
+        <mat-form-field appearance="outline">
+          <mat-label>User name</mat-label>
+          <input matInput name="userName" [(ngModel)]="userName" required>
+        </mat-form-field>
+        <mat-form-field appearance="outline">
+          <mat-label>Email</mat-label>
+          <input matInput type="email" name="email" [(ngModel)]="email" required email>
+        </mat-form-field>
+        <p class="profile-ok" role="status" *ngIf="message">{{ message }}</p>
+        <p class="profile-error" role="alert" *ngIf="error">{{ error }}</p>
+        <button mat-flat-button color="primary" type="submit" [disabled]="form.invalid || !user">Save changes</button>
+      </form>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="profile-card">
+    <mat-card-header><mat-card-title>Your posts</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <p class="muted" *ngIf="!posts.length">You have not posted yet.</p>
+      <ul class="profile-posts">
+        <li *ngFor="let post of posts">
+          <span class="profile-post">{{ post.content }}</span>
+          <span class="muted">{{ post.likesCount }} likes, {{ post.commentsCount }} comments</span>
+        </li>
+      </ul>
+    </mat-card-content>
+  </mat-card>
+
+  <mat-card class="profile-card">
+    <mat-card-header><mat-card-title>Delete account</mat-card-title></mat-card-header>
+    <mat-card-content>
+      <p class="muted">This removes your account. It cannot be undone.</p>
+      <button *ngIf="!confirmingDelete" mat-stroked-button color="warn" type="button" (click)="confirmingDelete = true">Delete my account</button>
+      <div class="profile-confirm" *ngIf="confirmingDelete">
+        <span>Are you sure?</span>
+        <button mat-button type="button" (click)="confirmingDelete = false">Keep account</button>
+        <button mat-flat-button color="warn" type="button" (click)="deleteAccount()">Yes, delete</button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</main>

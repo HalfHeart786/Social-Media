@@ -1,0 +1,28 @@
+mat-toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  gap: 0.25rem;
+  overflow-x: auto;
+}
+
+.brand {
+  color: inherit;
+  font-weight: 500;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.spacer {
+  flex: 1 1 auto;
+}
+
+.active {
+  background: rgba(255, 255, 255, 0.16);
+}
+
+@media (max-width: 520px) {
+  .brand {
+    display: none;
+  }
+}
